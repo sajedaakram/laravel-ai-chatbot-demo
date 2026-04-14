@@ -1,58 +1,394 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<h1 align="center">LaraChatPilot</h1>
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <strong>AI Chatbot Widget for Any Laravel Application</strong><br>
+  A production-ready, drop-in chatbot that adapts to any industry with one config change.
 </p>
 
-## About Laravel
+<p align="center">
+  <img src="docs/screenshots/01-hero.png" alt="LaraChatPilot — AI Chatbot for Any Business" width="100%">
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/Vue.js-3-4FC08D?style=flat-square&logo=vue.js&logoColor=white" alt="Vue 3">
+  <img src="https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.3+">
+  <img src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind">
+  <img src="https://img.shields.io/badge/OpenAI-API-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License">
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<p align="center">
+  <a href="#-features">Features</a> •
+  <a href="#-demo">Demo</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-hire-me">Hire Me</a>
+</p>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 💡 What Is This?
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**LaraChatPilot** is a complete, portfolio-grade AI chatbot widget that you can drop into any Laravel application. It showcases how to integrate modern AI (OpenAI, Groq, Ollama) into Laravel apps with a clean, provider-agnostic architecture.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Built as a proof of concept for my Upwork service: **"Add AI Chatbot / GPT-4 Features to Your Existing Laravel App"**.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### The Killer Feature: Industry Presets
 
-## Agentic Development
+Change **one environment variable**, and the chatbot transforms into a completely different assistant:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```env
+CHATBOT_PRESET=healthcare    # Medical assistant with safety guardrails
+CHATBOT_PRESET=ecommerce     # Shopping assistant for online stores
+CHATBOT_PRESET=realestate    # Property assistant for listings
+CHATBOT_PRESET=general       # Versatile assistant for any business
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Each preset changes the personality, welcome message, colors, icon, and system prompt — no code changes required.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## ✨ Features
 
-## Code of Conduct
+### Core Chat Features
+- 🚀 **Real-time SSE Streaming** — AI responses appear word-by-word as they're generated
+- 🌍 **Bilingual Support** — English & Arabic with automatic RTL layout detection
+- 💬 **Session-Based Conversations** — Persistent history per browser session
+- 📱 **Mobile Responsive** — Floating button + fullscreen chat on small screens
+- 📝 **Markdown Rendering** — Bot responses support **bold**, *italic*, `code`, and line breaks
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Industry Presets
+- 🎨 **4 Built-in Presets** — General, Healthcare, E-commerce, Real Estate
+- 🎯 **Live Preset Switching** — Users can switch industries on the fly via the UI
+- 🔧 **Customizable** — Add your own presets in `config/chatbot.php`
 
-## Security Vulnerabilities
+### Provider Agnostic
+- 🔌 **OpenAI Compatible API** — Works with OpenAI, Groq, Ollama, LocalAI, or any compatible endpoint
+- 🔄 **Swap Providers in 3 Lines** — Just change `OPENAI_BASE_URL` and `OPENAI_MODEL` in `.env`
+- 💰 **Cost Flexibility** — Use free Groq for demos, OpenAI for production, Ollama for self-hosted
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Admin Dashboard
+- 📊 **Analytics** — Total conversations, messages, active sessions, daily trends
+- 💬 **Conversation Viewer** — Browse all chat transcripts with token usage
+- 📈 **Messages Per Day Chart** — Visual usage trends
+- 🔐 **HTTP Basic Auth** — Password-protected admin panel
 
-## License
+### Security & Production Readiness
+- ✅ Session-scoped conversation access (prevents cross-session data leakage)
+- ✅ Rate limiting on API endpoints (60/min general, 20/min for AI calls)
+- ✅ CSRF protection on all mutations
+- ✅ Input validation on all user messages
+- ✅ Admin panel behind HTTP Basic Auth
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 🎬 Demo
+
+### Live Demo
+🌐 **Coming soon** — will be deployed to a DigitalOcean droplet on a subdomain.
+
+### Screenshots
+
+#### 💬 Real-Time AI Chat Widget
+Beautiful, responsive chat widget with SSE streaming and bilingual Arabic/English support.
+<p align="center">
+  <img src="docs/screenshots/02-chat-widget.png" alt="Chat Widget with bilingual support" width="100%">
+</p>
+
+#### 🎨 Industry Presets — The Killer Feature
+Change **one config line** and the chatbot transforms for any industry.
+<p align="center">
+  <img src="docs/screenshots/03-presets.png" alt="Industry Presets" width="100%">
+</p>
+
+#### 📊 Built-in Admin Dashboard
+Monitor conversations, track usage, and review AI responses — all in one place.
+<p align="center">
+  <img src="docs/screenshots/04-admin-dashboard.png" alt="Admin Dashboard" width="100%">
+</p>
+
+#### 🛠 Modern Tech Stack
+Production-ready architecture with clean code and best practices.
+<p align="center">
+  <img src="docs/screenshots/05-tech-stack.png" alt="Tech Stack" width="100%">
+</p>
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- PHP 8.3+
+- Composer
+- Node.js 18+
+- An API key from [OpenAI](https://platform.openai.com), [Groq](https://console.groq.com) (free), or a local Ollama installation
+
+### Installation
+
+```bash
+# Clone the repo
+git clone https://github.com/sajedaakram/laravel-ai-chatbot-demo.git
+cd laravel-ai-chatbot-demo
+
+# Install dependencies
+composer install
+npm install
+
+# Set up environment
+cp .env.example .env
+php artisan key:generate
+
+# Configure your AI provider in .env (see below)
+
+# Run migrations
+php artisan migrate
+
+# Build frontend assets
+npm run build
+
+# Start the server
+php artisan serve
+```
+
+Open `http://127.0.0.1:8000` in your browser.
+
+### Configure Your AI Provider
+
+Edit `.env`:
+
+#### Option 1: OpenAI (Paid)
+```env
+OPENAI_API_KEY=sk-your-openai-key
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-4o-mini
+```
+
+#### Option 2: Groq (Free Tier) ⭐ Recommended for Demos
+```env
+OPENAI_API_KEY=gsk_your-groq-key
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+OPENAI_MODEL=llama-3.3-70b-versatile
+```
+
+#### Option 3: Ollama (Self-Hosted, 100% Free)
+```env
+OPENAI_API_KEY=ollama
+OPENAI_BASE_URL=http://localhost:11434/v1
+OPENAI_MODEL=llama3
+```
+
+### Configure the Chatbot Preset
+
+```env
+CHATBOT_PRESET=general       # or: healthcare, ecommerce, realestate
+CHATBOT_MAX_TOKENS=1024
+CHATBOT_TEMPERATURE=0.7
+CHATBOT_RATE_LIMIT=20
+```
+
+### Configure Admin Panel
+
+```env
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=your-secure-password
+```
+
+Access the admin panel at `http://127.0.0.1:8000/admin`.
+
+---
+
+## 🏗 Architecture
+
+```
+┌─────────────────────────────────────────────────────┐
+│                    Browser                         │
+│  ┌──────────────────────────────────────────────┐   │
+│  │   Vue 3 Chat Widget (ChatWidget.vue)         │   │
+│  │   - Floating button → Chat window            │   │
+│  │   - Consumes SSE via fetch + ReadableStream  │   │
+│  └──────────────────────────────────────────────┘   │
+└────────────────────┬────────────────────────────────┘
+                     │ POST /api/chat/message
+                     │ Accept: text/event-stream
+                     ▼
+┌─────────────────────────────────────────────────────┐
+│                 Laravel 13                          │
+│  ┌──────────────────────────────────────────────┐   │
+│  │  ChatController                              │   │
+│  │    └─ streamResponse() → SSE                 │   │
+│  └──────────────────────────────────────────────┘   │
+│                     │                               │
+│  ┌──────────────────▼──────────────────────────┐   │
+│  │  ChatService (business logic)               │   │
+│  │    ├─ getOrCreateConversation()             │   │
+│  │    ├─ streamMessage() [Generator]           │   │
+│  │    └─ Session-scoped access control         │   │
+│  └──────────────────┬──────────────────────────┘   │
+│                     │                               │
+│  ┌──────────────────▼──────────────────────────┐   │
+│  │  AIService (provider abstraction)           │   │
+│  │    ├─ streamChat() [Generator]              │   │
+│  │    ├─ detectLanguage() [AR/EN]              │   │
+│  │    └─ getSystemPrompt() [from preset]       │   │
+│  └──────────────────┬──────────────────────────┘   │
+└─────────────────────┼───────────────────────────────┘
+                      │ OpenAI-compatible API
+                      ▼
+        ┌─────────────────────────────┐
+        │  OpenAI / Groq / Ollama     │
+        │  (any compatible endpoint)   │
+        └─────────────────────────────┘
+```
+
+### Key Files
+
+| File | Purpose |
+|------|---------|
+| `config/chatbot.php` | Industry presets, system prompts, model config |
+| `app/Services/AIService.php` | Provider-agnostic AI abstraction |
+| `app/Services/ChatService.php` | Business logic, session management |
+| `app/Http/Controllers/ChatController.php` | API endpoints + SSE streaming |
+| `resources/js/components/ChatWidget.vue` | Main Vue chat widget orchestrator |
+| `resources/js/components/ChatWindow.vue` | Chat window UI |
+| `resources/js/components/PresetSwitcher.vue` | Live preset switcher bar |
+| `app/Models/Conversation.php` | Conversation model with session scoping |
+
+---
+
+## 🛣 Roadmap
+
+### ✅ Phase 1 — Simple Chatbot (Current)
+- [x] Chat widget UI (floating button → chat window)
+- [x] OpenAI/Groq/Ollama integration
+- [x] SSE streaming
+- [x] Bilingual AR/EN with RTL
+- [x] Industry presets (4 built-in)
+- [x] Admin dashboard
+- [x] Session-based conversations
+
+### 🚧 Phase 2 — Enhanced Features (Next)
+- [ ] RAG: Upload docs and chatbot answers from them
+- [ ] File upload support (images, PDFs)
+- [ ] Voice input via Web Speech API
+- [ ] Custom branding per tenant (multi-tenant support)
+- [ ] Webhook notifications for conversations
+
+### 🔮 Phase 3 — AI Agent (Future)
+- [ ] Function calling / tool use
+- [ ] Book appointments via chatbot
+- [ ] Multi-step workflows
+- [ ] WhatsApp Business API integration
+- [ ] Integration with external CRMs
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| **Backend** | Laravel 13, PHP 8.3+ |
+| **Frontend** | Vue.js 3 (Composition API), Tailwind CSS 4 |
+| **Database** | SQLite (default) / MySQL / PostgreSQL |
+| **AI** | OpenAI-compatible API (OpenAI / Groq / Ollama) |
+| **Streaming** | Server-Sent Events (SSE) |
+| **Build Tool** | Vite |
+| **Package** | `openai-php/laravel` |
+
+---
+
+## 📁 Project Structure
+
+```
+laravel-ai-chatbot-demo/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Admin/DashboardController.php
+│   │   │   └── ChatController.php
+│   │   └── Middleware/AdminBasicAuth.php
+│   ├── Models/
+│   │   ├── Conversation.php
+│   │   └── Message.php
+│   └── Services/
+│       ├── AIService.php
+│       └── ChatService.php
+├── config/
+│   ├── chatbot.php              ← Preset system
+│   └── openai.php
+├── database/migrations/
+├── resources/
+│   ├── js/components/
+│   │   ├── ChatWidget.vue       ← Main widget
+│   │   ├── ChatWindow.vue
+│   │   ├── ChatMessage.vue
+│   │   ├── ChatInput.vue
+│   │   ├── ChatToggleButton.vue
+│   │   ├── PresetSwitcher.vue
+│   │   └── LanguageToggle.vue
+│   ├── css/app.css
+│   └── views/
+│       ├── app.blade.php        ← Landing page
+│       └── admin/
+└── routes/
+    ├── api.php
+    └── web.php
+```
+
+---
+
+## 🔒 Security
+
+This project implements several security best practices:
+
+- **Session-scoped conversation access** — Users can only access their own conversations
+- **CSRF protection** on all state-changing requests
+- **Rate limiting** to prevent abuse (configurable)
+- **HTTP Basic Auth** on the admin panel
+- **Input validation** on all user-submitted data
+- **`.env` secrets** never committed to version control
+
+Before deploying to production:
+```env
+APP_ENV=production
+APP_DEBUG=false
+SESSION_ENCRYPT=true
+```
+
+And run `php artisan key:generate` on the production server.
+
+---
+
+## 👩‍💻 Hire Me
+
+I'm **Sajeda Akram** — a senior full-stack developer with 8+ years of Laravel/Vue.js experience and a strong background in healthcare IT.
+
+### Why Hire Me?
+- 🏆 **100% Job Success** on Upwork
+- 🎯 **70+ completed projects**
+- ⭐ **5.0 average rating**
+- 🏥 **Healthcare IT expert** — Ministry of Health, QHealth digital health ecosystem
+- 💼 **8+ years** of Laravel / Vue.js / MySQL / Oracle experience
+
+### Services I Offer
+- Add AI chatbot / GPT-4 features to your existing Laravel app
+- Full Laravel application development
+- Vue.js frontend development
+- Healthcare IT system integration
+- API development & integration
+
+### Get In Touch
+👉 **[Hire Me on Upwork](https://www.upwork.com/freelancers/sajedaakram?mp_source=share)**
+
+---
+
+## 📝 License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+---
+
+<p align="center">
+  Built with ❤️ by <a href="https://www.upwork.com/freelancers/sajedaakram?mp_source=share">Sajeda Akram</a><br>
+  <sub>⭐ Star this repo if you found it useful!</sub>
+</p>
