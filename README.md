@@ -340,7 +340,7 @@ I'm **Sajeda Akram** — a senior full-stack developer with a strong background 
 - 🏆 **100% Job Success** on Upwork
 - 🎯 **70+ completed projects**
 - ⭐ **5.0 average rating**
-- 🏥 **Healthcare IT expert** — Ministry of Health, QHealth digital health ecosystem
+- 🏥 **Healthcare IT expert**
 
 ### Services I Offer
 - Add AI chatbot / GPT-4 features to your existing Laravel app
