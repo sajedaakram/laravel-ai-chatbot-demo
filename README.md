@@ -86,7 +86,7 @@ Each preset changes the personality, welcome message, colors, icon, and system p
 ## 🎬 Demo
 
 ### Live Demo
-🌐 **Coming soon** — will be deployed to a DigitalOcean droplet on a subdomain.
+🌐 **Coming soon**
 
 ### Screenshots
 
@@ -256,33 +256,6 @@ Access the admin panel at `http://127.0.0.1:8000/admin`.
 
 ---
 
-## 🛣 Roadmap
-
-### ✅ Phase 1 — Simple Chatbot (Current)
-- [x] Chat widget UI (floating button → chat window)
-- [x] OpenAI/Groq/Ollama integration
-- [x] SSE streaming
-- [x] Bilingual AR/EN with RTL
-- [x] Industry presets (4 built-in)
-- [x] Admin dashboard
-- [x] Session-based conversations
-
-### 🚧 Phase 2 — Enhanced Features (Next)
-- [ ] RAG: Upload docs and chatbot answers from them
-- [ ] File upload support (images, PDFs)
-- [ ] Voice input via Web Speech API
-- [ ] Custom branding per tenant (multi-tenant support)
-- [ ] Webhook notifications for conversations
-
-### 🔮 Phase 3 — AI Agent (Future)
-- [ ] Function calling / tool use
-- [ ] Book appointments via chatbot
-- [ ] Multi-step workflows
-- [ ] WhatsApp Business API integration
-- [ ] Integration with external CRMs
-
----
-
 ## 🛠 Tech Stack
 
 | Layer | Technology |
@@ -361,14 +334,13 @@ And run `php artisan key:generate` on the production server.
 
 ## 👩‍💻 Hire Me
 
-I'm **Sajeda Akram** — a senior full-stack developer with 8+ years of Laravel/Vue.js experience and a strong background in healthcare IT.
+I'm **Sajeda Akram** — a senior full-stack developer with a strong background in healthcare IT.
 
 ### Why Hire Me?
 - 🏆 **100% Job Success** on Upwork
 - 🎯 **70+ completed projects**
 - ⭐ **5.0 average rating**
 - 🏥 **Healthcare IT expert** — Ministry of Health, QHealth digital health ecosystem
-- 💼 **8+ years** of Laravel / Vue.js / MySQL / Oracle experience
 
 ### Services I Offer
 - Add AI chatbot / GPT-4 features to your existing Laravel app
