@@ -4,6 +4,8 @@ import { translations } from '../i18n.js'
 import ChatMessage from './ChatMessage.vue'
 import ChatInput from './ChatInput.vue'
 import LanguageToggle from './LanguageToggle.vue'
+import QuickReplies from './QuickReplies.vue'
+import ConfirmDialog from './ConfirmDialog.vue'
 
 const props = defineProps({
     messages: { type: Array, default: () => [] },
@@ -13,13 +15,30 @@ const props = defineProps({
     presetName: { type: String, default: 'AI Assistant' },
     color: { type: String, default: '#6366f1' },
     disclaimer: { type: String, default: '' },
+    quickReplies: { type: Array, default: () => [] },
+    showQuickReplies: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['send', 'close', 'language-change'])
+const emit = defineEmits(['send', 'close', 'language-change', 'clear'])
 
 const messagesContainer = ref(null)
+const showClearConfirm = ref(false)
 const t = computed(() => translations[props.language] || translations.en)
 const isRtl = computed(() => props.language === 'ar')
+
+function requestClear() {
+    if (props.isLoading) return
+    showClearConfirm.value = true
+}
+
+function confirmClear() {
+    showClearConfirm.value = false
+    emit('clear')
+}
+
+function cancelClear() {
+    showClearConfirm.value = false
+}
 
 watch(() => props.messages.length, () => {
     nextTick(scrollToBottom)
@@ -61,6 +80,18 @@ function scrollToBottom() {
                 </div>
             </div>
             <div class="flex items-center gap-1">
+                <button
+                    type="button"
+                    :disabled="isLoading"
+                    :title="t.clearChat"
+                    :aria-label="t.clearChat"
+                    class="w-7 h-7 rounded-full hover:bg-white/20 flex items-center justify-center transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    @click="requestClear"
+                >
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                </button>
                 <LanguageToggle
                     :language="language"
                     :color="color"
@@ -105,6 +136,15 @@ function scrollToBottom() {
                 :color="color"
             />
 
+            <!-- Quick Reply Suggestions -->
+            <QuickReplies
+                v-if="showQuickReplies"
+                :prompts="quickReplies"
+                :color="color"
+                :language="language"
+                @select="$emit('send', $event)"
+            />
+
             <!-- Typing Indicator -->
             <div v-if="isLoading && !isStreaming" class="flex justify-start mb-3">
                 <div class="bg-gray-100 rounded-2xl rounded-bl-sm px-4 py-3 flex gap-1.5">
@@ -121,6 +161,20 @@ function scrollToBottom() {
             :language="language"
             :color="color"
             @send="$emit('send', $event)"
+        />
+
+        <!-- Confirm Clear Dialog -->
+        <ConfirmDialog
+            :show="showClearConfirm"
+            :title="t.clearChatTitle"
+            :message="t.confirmClear"
+            :confirm-label="t.clear"
+            :cancel-label="t.cancel"
+            :destructive="true"
+            :color="color"
+            :language="language"
+            @confirm="confirmClear"
+            @cancel="cancelClear"
         />
     </div>
 </template>

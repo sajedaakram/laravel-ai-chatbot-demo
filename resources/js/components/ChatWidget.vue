@@ -24,6 +24,18 @@ const disclaimer = computed(() => {
 const presetName = computed(() => {
     return language.value === 'ar' ? (presetConfig.value.name_ar || presetConfig.value.name) : presetConfig.value.name
 })
+const quickReplies = computed(() => {
+    if (!presetConfig.value) return []
+    return language.value === 'ar'
+        ? (presetConfig.value.quick_replies_ar || presetConfig.value.quick_replies || [])
+        : (presetConfig.value.quick_replies || [])
+})
+const showQuickReplies = computed(() =>
+    !isLoading.value &&
+    quickReplies.value.length > 0 &&
+    messages.value.length === 1 &&
+    messages.value[0]?.tempId === 'welcome'
+)
 
 onMounted(async () => {
     await loadPresets()
@@ -173,6 +185,22 @@ async function switchPreset(key) {
     }
 }
 
+async function clearConversation() {
+    if (isLoading.value) return
+
+    if (conversation.value?.id) {
+        try {
+            await axios.delete(`/api/chat/conversations/${conversation.value.id}/messages`)
+        } catch (e) {
+            console.error('Failed to clear conversation', e)
+            return
+        }
+    }
+
+    messages.value = []
+    addWelcomeIfEmpty()
+}
+
 function toggleLanguage(lang) {
     language.value = lang
     if (conversation.value?.id) {
@@ -219,9 +247,12 @@ function toggle() {
         :preset-name="presetName"
         :color="presetConfig.color"
         :disclaimer="disclaimer"
+        :quick-replies="quickReplies"
+        :show-quick-replies="showQuickReplies"
         @send="sendMessage"
         @close="toggle"
         @language-change="toggleLanguage"
+        @clear="clearConversation"
     />
 
     <!-- Toggle Button -->

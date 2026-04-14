@@ -91,4 +91,14 @@ class ChatService
     {
         return $conversation->messages()->orderBy('created_at')->get();
     }
+
+    public function clearMessages(Conversation $conversation): void
+    {
+        $conversation->messages()->delete();
+        $conversation->update([
+            'messages_count' => 0,
+            'title' => null,
+            'last_message_at' => null,
+        ]);
+    }
 }

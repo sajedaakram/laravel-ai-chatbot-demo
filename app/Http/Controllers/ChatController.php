@@ -111,6 +111,17 @@ class ChatController extends Controller
         ]);
     }
 
+    public function clearConversation(Request $request, Conversation $conversation): JsonResponse
+    {
+        if ($conversation->session_id !== $request->session()->getId()) {
+            abort(403);
+        }
+
+        $this->chatService->clearMessages($conversation);
+
+        return response()->json(['cleared' => true]);
+    }
+
     public function toggleLanguage(Request $request, Conversation $conversation): JsonResponse
     {
         if ($conversation->session_id !== $request->session()->getId()) {
