@@ -1,0 +1,126 @@
+<script setup>
+import { ref, watch, nextTick, computed } from 'vue'
+import { translations } from '../i18n.js'
+import ChatMessage from './ChatMessage.vue'
+import ChatInput from './ChatInput.vue'
+import LanguageToggle from './LanguageToggle.vue'
+
+const props = defineProps({
+    messages: { type: Array, default: () => [] },
+    isLoading: Boolean,
+    isStreaming: Boolean,
+    language: { type: String, default: 'en' },
+    presetName: { type: String, default: 'AI Assistant' },
+    color: { type: String, default: '#6366f1' },
+    disclaimer: { type: String, default: '' },
+})
+
+const emit = defineEmits(['send', 'close', 'language-change'])
+
+const messagesContainer = ref(null)
+const t = computed(() => translations[props.language] || translations.en)
+const isRtl = computed(() => props.language === 'ar')
+
+watch(() => props.messages.length, () => {
+    nextTick(scrollToBottom)
+})
+
+watch(() => {
+    const last = props.messages[props.messages.length - 1]
+    return last?.content
+}, () => {
+    nextTick(scrollToBottom)
+})
+
+function scrollToBottom() {
+    if (messagesContainer.value) {
+        messagesContainer.value.scrollTop = messagesContainer.value.scrollHeight
+    }
+}
+</script>
+
+<template>
+    <div
+        class="fixed bottom-24 right-6 z-50 w-[380px] max-h-[550px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-slide-up"
+        :dir="isRtl ? 'rtl' : 'ltr'"
+    >
+        <!-- Header -->
+        <div
+            class="flex items-center justify-between px-4 py-3 text-white"
+            :style="{ backgroundColor: color }"
+        >
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="font-semibold text-sm leading-tight">{{ presetName }}</div>
+                    <div class="text-xs opacity-70">{{ t.online }}</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1">
+                <LanguageToggle
+                    :language="language"
+                    :color="color"
+                    @change="$emit('language-change', $event)"
+                />
+                <button
+                    @click="$emit('close')"
+                    class="w-7 h-7 rounded-full hover:bg-white/20 flex items-center justify-center transition"
+                >
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div v-if="disclaimer" class="px-4 py-2 bg-amber-50 border-b border-amber-100 text-amber-700 text-xs flex items-start gap-1.5">
+            <svg class="w-3.5 h-3.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>{{ disclaimer }}</span>
+        </div>
+
+        <!-- Messages -->
+        <div
+            ref="messagesContainer"
+            class="flex-1 overflow-y-auto p-4 chat-scrollbar"
+            style="min-height: 300px; max-height: 380px;"
+        >
+            <template v-if="messages.length === 0 && !isLoading">
+                <div class="flex items-center justify-center h-full text-gray-400 text-sm">
+                    {{ t.emptyChat }}
+                </div>
+            </template>
+
+            <ChatMessage
+                v-for="msg in messages"
+                :key="msg.id || msg.tempId"
+                :message="msg"
+                :language="language"
+                :color="color"
+            />
+
+            <!-- Typing Indicator -->
+            <div v-if="isLoading && !isStreaming" class="flex justify-start mb-3">
+                <div class="bg-gray-100 rounded-2xl rounded-bl-sm px-4 py-3 flex gap-1.5">
+                    <span class="typing-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+                    <span class="typing-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+                    <span class="typing-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input -->
+        <ChatInput
+            :disabled="isLoading"
+            :language="language"
+            :color="color"
+            @send="$emit('send', $event)"
+        />
+    </div>
+</template>
