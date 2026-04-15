@@ -6,6 +6,7 @@ const props = defineProps({
     prompts: { type: Array, default: () => [] },
     color: { type: String, default: '#6366f1' },
     language: { type: String, default: 'en' },
+    isDark: { type: Boolean, default: false },
 })
 
 defineEmits(['select'])
@@ -17,8 +18,11 @@ const isRtl = computed(() => props.language === 'ar')
 <template>
     <div v-if="prompts.length" class="mb-3 animate-fade-in" :dir="isRtl ? 'rtl' : 'ltr'">
         <p
-            class="text-xs text-gray-500 mb-2 px-1"
-            :class="isRtl ? 'text-right' : 'text-left'"
+            class="text-xs mb-2 px-1"
+            :class="[
+                isRtl ? 'text-right' : 'text-left',
+                isDark ? 'text-gray-400' : 'text-gray-500',
+            ]"
         >
             {{ t.tryAsking }}
         </p>
@@ -27,8 +31,13 @@ const isRtl = computed(() => props.language === 'ar')
                 v-for="(prompt, idx) in prompts"
                 :key="idx"
                 type="button"
-                class="quick-reply-btn w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-xl text-gray-700 hover:bg-gray-50 transition-all duration-150"
-                :class="isRtl ? 'text-right' : 'text-left'"
+                class="quick-reply-btn w-full px-3 py-2 text-xs border rounded-xl transition-all duration-150"
+                :class="[
+                    isRtl ? 'text-right' : 'text-left',
+                    isDark
+                        ? 'bg-gray-800 border-gray-700 text-gray-200 hover:bg-gray-700'
+                        : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50',
+                ]"
                 :style="{ '--preset-color': color }"
                 @click="$emit('select', prompt)"
             >

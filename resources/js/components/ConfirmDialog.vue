@@ -10,6 +10,7 @@ const props = defineProps({
     destructive: { type: Boolean, default: false },
     color: { type: String, default: '#6366f1' },
     language: { type: String, default: 'en' },
+    isDark: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['confirm', 'cancel'])
@@ -44,22 +45,31 @@ onBeforeUnmount(() => {
             @click.self="$emit('cancel')"
         >
             <!-- Backdrop -->
-            <div class="absolute inset-0 bg-gray-900/40 backdrop-blur-[2px]"></div>
+            <div
+                class="absolute inset-0 backdrop-blur-[2px]"
+                :class="isDark ? 'bg-black/60' : 'bg-gray-900/40'"
+            ></div>
 
             <!-- Dialog card -->
             <div
-                class="relative bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-[300px] w-full p-5 confirm-card"
+                class="relative rounded-2xl shadow-2xl border max-w-[300px] w-full p-5 confirm-card transition-colors"
+                :class="isDark
+                    ? 'bg-gray-800 border-gray-700'
+                    : 'bg-white border-gray-200'"
                 role="dialog"
                 aria-modal="true"
             >
                 <!-- Icon -->
                 <div
                     class="w-12 h-12 rounded-full flex items-center justify-center mb-3 mx-auto"
-                    :class="destructive ? 'bg-red-100' : 'bg-indigo-100'"
+                    :class="destructive
+                        ? (isDark ? 'bg-red-900/40' : 'bg-red-100')
+                        : (isDark ? 'bg-indigo-900/40' : 'bg-indigo-100')"
                 >
                     <svg
                         v-if="destructive"
-                        class="w-6 h-6 text-red-600"
+                        class="w-6 h-6"
+                        :class="isDark ? 'text-red-400' : 'text-red-600'"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -69,7 +79,8 @@ onBeforeUnmount(() => {
                     </svg>
                     <svg
                         v-else
-                        class="w-6 h-6 text-indigo-600"
+                        class="w-6 h-6"
+                        :class="isDark ? 'text-indigo-400' : 'text-indigo-600'"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -80,12 +91,19 @@ onBeforeUnmount(() => {
                 </div>
 
                 <!-- Title -->
-                <h3 v-if="title" class="text-base font-semibold text-gray-900 text-center mb-2">
+                <h3
+                    v-if="title"
+                    class="text-base font-semibold text-center mb-2"
+                    :class="isDark ? 'text-gray-100' : 'text-gray-900'"
+                >
                     {{ title }}
                 </h3>
 
                 <!-- Message -->
-                <p class="text-sm text-gray-600 text-center mb-5 leading-relaxed">
+                <p
+                    class="text-sm text-center mb-5 leading-relaxed"
+                    :class="isDark ? 'text-gray-400' : 'text-gray-600'"
+                >
                     {{ message }}
                 </p>
 
@@ -93,7 +111,10 @@ onBeforeUnmount(() => {
                 <div class="flex gap-2">
                     <button
                         type="button"
-                        class="flex-1 px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition"
+                        class="flex-1 px-4 py-2 text-sm font-medium rounded-xl transition"
+                        :class="isDark
+                            ? 'text-gray-200 bg-gray-700 hover:bg-gray-600'
+                            : 'text-gray-700 bg-gray-100 hover:bg-gray-200'"
                         @click="$emit('cancel')"
                     >
                         {{ cancelLabel }}
@@ -102,7 +123,7 @@ onBeforeUnmount(() => {
                         type="button"
                         class="flex-1 px-4 py-2 text-sm font-medium text-white rounded-xl transition"
                         :class="destructive
-                            ? 'bg-red-600 hover:bg-red-700'
+                            ? (isDark ? 'bg-red-500 hover:bg-red-600' : 'bg-red-600 hover:bg-red-700')
                             : 'hover:opacity-90'"
                         :style="!destructive ? { backgroundColor: color } : {}"
                         @click="$emit('confirm')"

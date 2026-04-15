@@ -6,6 +6,7 @@ const props = defineProps({
     disabled: Boolean,
     language: { type: String, default: 'en' },
     color: { type: String, default: '#6366f1' },
+    isDark: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['send'])
@@ -29,7 +30,10 @@ function onKeydown(e) {
 </script>
 
 <template>
-    <div class="border-t border-gray-200 p-3 bg-white">
+    <div
+        class="border-t p-3 transition-colors"
+        :class="isDark ? 'border-gray-700 bg-gray-900' : 'border-gray-200 bg-white'"
+    >
         <div class="flex items-end gap-2">
             <textarea
                 v-model="text"
@@ -38,7 +42,10 @@ function onKeydown(e) {
                 :disabled="disabled"
                 :dir="language === 'ar' ? 'rtl' : 'ltr'"
                 rows="1"
-                class="flex-1 resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:border-transparent transition disabled:opacity-50 disabled:cursor-not-allowed"
+                class="flex-1 resize-none rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:border-transparent transition disabled:opacity-50 disabled:cursor-not-allowed"
+                :class="isDark
+                    ? 'bg-gray-800 border-gray-700 text-gray-100 placeholder-gray-500'
+                    : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400'"
                 :style="{ '--tw-ring-color': color }"
                 style="max-height: 100px; min-height: 36px;"
             ></textarea>

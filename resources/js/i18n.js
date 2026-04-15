@@ -16,6 +16,8 @@ export const translations = {
         clearChatTitle: 'Clear conversation?',
         cancel: 'Cancel',
         clear: 'Clear',
+        lightMode: 'Switch to light mode',
+        darkMode: 'Switch to dark mode',
     },
     ar: {
         title: 'المساعد الذكي',
@@ -34,5 +36,7 @@ export const translations = {
         clearChatTitle: 'مسح المحادثة؟',
         cancel: 'إلغاء',
         clear: 'مسح',
+        lightMode: 'التبديل إلى الوضع الفاتح',
+        darkMode: 'التبديل إلى الوضع الداكن',
     },
 }

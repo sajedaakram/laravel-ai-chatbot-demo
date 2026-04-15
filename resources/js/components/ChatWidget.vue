@@ -6,6 +6,8 @@ import ChatWindow from './ChatWindow.vue'
 import ChatToggleButton from './ChatToggleButton.vue'
 import PresetSwitcher from './PresetSwitcher.vue'
 
+const THEME_STORAGE_KEY = 'larachatpilot:theme'
+
 const isOpen = ref(false)
 const messages = ref([])
 const conversation = ref(null)
@@ -15,6 +17,28 @@ const isStreaming = ref(false)
 const activePreset = ref('general')
 const presets = ref({})
 const presetConfig = ref({ name: 'AI Assistant', name_ar: 'المساعد الذكي', icon: 'chat', color: '#6366f1' })
+const isDark = ref(loadInitialTheme())
+
+function loadInitialTheme() {
+    try {
+        const stored = localStorage.getItem(THEME_STORAGE_KEY)
+        if (stored === 'dark') return true
+        if (stored === 'light') return false
+    } catch {}
+    // Fall back to system preference
+    try {
+        return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
+    } catch {
+        return false
+    }
+}
+
+function toggleTheme() {
+    isDark.value = !isDark.value
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark.value ? 'dark' : 'light')
+    } catch {}
+}
 
 const t = computed(() => translations[language.value] || translations.en)
 const disclaimer = computed(() => {
@@ -249,10 +273,12 @@ function toggle() {
         :disclaimer="disclaimer"
         :quick-replies="quickReplies"
         :show-quick-replies="showQuickReplies"
+        :is-dark="isDark"
         @send="sendMessage"
         @close="toggle"
         @language-change="toggleLanguage"
         @clear="clearConversation"
+        @toggle-theme="toggleTheme"
     />
 
     <!-- Toggle Button -->
